@@ -8,6 +8,7 @@ layout: default
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
       {% if page.tags.size > 0 %} · {% for tag in page.tags %}<span class="tag">#{{ tag }}</span> {% endfor %}{% endif %}
     </p>
+    <button class="btn btn-danger" type="button" data-admin hidden data-delete-post="{{ page.path }}">삭제</button>
   </header>
   <div class="post-content">
     {{ content }}
