@@ -1,63 +1,24 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>pearlmon</title>
-  <meta name="description" content="pearlmon의 개인 페이지">
-  <style>
-    :root {
-      --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --accent: #2563eb;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #0c0a09; --fg: #f5f5f4; --muted: #a8a29e; --line: #292524; --accent: #60a5fa; }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
-      background: var(--bg); color: var(--fg); line-height: 1.7;
-      min-height: 100vh; display: flex; flex-direction: column;
-    }
-    main { max-width: 640px; width: 100%; margin: 0 auto; padding: 96px 24px 48px; flex: 1; }
-    .avatar { width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--line); }
-    h1 { font-size: 2rem; letter-spacing: -0.02em; margin-top: 24px; }
-    .tagline { color: var(--muted); margin-top: 4px; }
-    section { margin-top: 56px; }
-    h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px; }
-    ul { list-style: none; }
-    li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
-    li:first-child { border-top: 1px solid var(--line); }
-    li span { color: var(--muted); font-size: 0.9rem; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 32px 24px; }
-  </style>
-</head>
-<body>
-  <main>
-    <img class="avatar" src="https://github.com/pearlmon.png" alt="pearlmon 프로필 사진">
-    <h1>안녕하세요, pearlmon입니다 👋</h1>
-    <p class="tagline">이것저것 만들고 기록하는 공간입니다.</p>
+---
+layout: default
+---
+<section class="intro">
+  <img class="avatar" src="https://github.com/pearlmon.png" alt="pearlmon 프로필 사진">
+  <h1>안녕하세요, pearlmon입니다 👋</h1>
+  <p class="tagline">{{ site.description }}</p>
+</section>
 
-    <section>
-      <h2>About</h2>
-      <p>여기에 자기소개를 적어보세요. 관심 분야, 하고 있는 일, 배우고 있는 것 등을 자유롭게 소개하면 됩니다.</p>
-    </section>
-
-    <section>
-      <h2>Projects</h2>
-      <ul>
-        <li><a href="https://github.com/pearlmon/pearlmon.github.io">pearlmon.github.io</a><span>이 웹사이트</span></li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Links</h2>
-      <ul>
-        <li><a href="https://github.com/pearlmon">GitHub</a><span>@pearlmon</span></li>
-      </ul>
-    </section>
-  </main>
-  <footer>© 2026 pearlmon · Hosted on GitHub Pages</footer>
-</body>
-</html>
+<section>
+  <h2>Posts</h2>
+  {% if site.posts.size > 0 %}
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span>{{ post.date | date: '%Y.%m.%d' }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">아직 글이 없습니다.</p>
+  {% endif %}
+</section>

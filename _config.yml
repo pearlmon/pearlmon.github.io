@@ -1,0 +1,24 @@
+title: pearlmon
+description: 이것저것 만들고 기록하는 공간입니다.
+author: pearlmon
+url: "https://pearlmon.github.io"
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+highlighter: rouge
+
+permalink: /posts/:year/:month/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - new-post.sh
+  - publish.sh
