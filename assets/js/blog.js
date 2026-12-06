@@ -20,6 +20,10 @@
     if (!res.ok) {
       let msg = res.statusText;
       try { msg = (await res.json()).message || msg; } catch {}
+      if (res.status === 403 && /personal access token/i.test(msg)) {
+        msg += ' — 토큰 설정에서 Repository access에 pearlmon.github.io를 선택하고, ' +
+               'Permissions → Contents를 "Read and write"로 바꿔 주세요.';
+      }
       const err = new Error(`${res.status} ${msg}`);
       err.status = res.status;
       throw err;
