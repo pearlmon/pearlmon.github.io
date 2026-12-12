@@ -63,6 +63,7 @@
 
   function list(lines, i, base) {
     const ordered = /^\s*\d+\./.test(lines[i]);
+    const first = ordered ? parseInt(lines[i], 10) : 1;
     const items = [];
     while (i < lines.length) {
       const l = lines[i];
@@ -78,7 +79,7 @@
       break;
     }
     const tag = ordered ? 'ol' : 'ul';
-    return [`<${tag}>${items.map((it) => `<li>${inline(it.text)}${it.sub}</li>`).join('')}</${tag}>`, i];
+    return [`<${tag}${first > 1 ? ` start="${first}"` : ''}>${items.map((it) => `<li>${inline(it.text)}${it.sub}</li>`).join('')}</${tag}>`, i];
   }
 
   function md(src) {
@@ -103,6 +104,10 @@
           buf.push(lines[i++]);
         }
         i++;
+        if (m[1] === 'fold') {
+          out.push(`<details class="sol"><summary>${inline(m[2] || '펼치기')}</summary>${md(buf.join('\n'))}</details>`);
+          continue;
+        }
         const title = m[2] ? `<div class="box-title">${inline(m[2])}</div>` : '';
         out.push(`<div class="box box-${m[1]}">${title}${md(buf.join('\n'))}</div>`);
         continue;
@@ -250,16 +255,18 @@
   }
 
   const TABS = [
-    ['overview', '개요·공부법'], ['lectures', '강의 요약'], ['assignments', '과제 풀이'],
+    ['overview', '개요·공부법'], ['lectures', '강의 요약'], ['assignments', '과제 풀이'], ['textbook', '교재 연습문제'],
     ['quiz', '연습문제'], ['wrong', '오답노트'],
   ];
 
   function renderSubject(id, tab) {
     const s = DATA.subjects.find((x) => x.id === id);
     if (!s) return renderHome();
-    tab = TABS.some(([k]) => k === tab) ? tab : 'overview';
+    const book = s.textbook || [];
+    const shown = TABS.filter(([k]) => k !== 'textbook' || book.length);
+    tab = shown.some(([k]) => k === tab) ? tab : 'overview';
     const d = dday(s), st = stats(s);
-    const tabs = TABS.map(([k, label]) =>
+    const tabs = shown.map(([k, label]) =>
       `<a class="tab ${k === tab ? 'on' : ''}" href="#/s/${s.id}/${k}">${label}${k === 'wrong' && st.wrong ? ` <b class="count">${st.wrong}</b>` : ''}</a>`).join('');
     let body = '';
     if (tab === 'overview') body = `<article class="prose">${md(s.overview)}</article>`;
@@ -267,6 +274,8 @@
     if (tab === 'assignments') body = s.assignments.length
       ? s.assignments.map((a) => `<details class="card fold"><summary>${esc(a.title)}</summary><div class="prose">${md(a.body)}</div></details>`).join('')
       : '<p class="muted">아직 정리된 과제가 없습니다.</p>';
+    if (tab === 'textbook') body = book.map((c) =>
+      `<details class="card fold chapter"><summary>${esc(c.title)}</summary><div class="prose">${md(c.body)}</div></details>`).join('');
     if (tab === 'quiz') body = quizView(s);
     if (tab === 'wrong') body = wrongView(s);
     shell(`
