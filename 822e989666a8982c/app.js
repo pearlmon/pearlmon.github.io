@@ -51,7 +51,7 @@
     s = s.replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`));
     s = s.replace(/\$\$([^$]+)\$\$/g, (m) => keep(esc(m)));
     s = s.replace(/\$([^$\n]+?)\$/g, (m) => keep(esc(m)));
-    s = esc(s);
+    s = esc(s).replace(/&lt;br&gt;/g, '<br>');
     s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/==(.+?)==/g, '<mark>$1</mark>')
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
